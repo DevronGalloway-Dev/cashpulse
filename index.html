@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CashPulse — Disposable Income &amp; 12-Month Savings Projector</title>
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>💸 CashPulse</h1>
+      <p class="subtitle">Disposable Income • Expense Ratios • 12-Month Savings Forecast</p>
+    </div>
+    <div style="display:flex; gap:0.45rem; flex-wrap:wrap; justify-content:center; margin-top:0.5rem;">
+      <button type="button" id="load-sample-btn" class="btn-ghost">✨ Load Sample Budget</button>
+      <button type="button" id="export-json-btn" class="btn-ghost">⬇ Backup JSON</button>
+      <label class="btn-ghost" style="cursor:pointer; display:inline-flex; align-items:center; justify-content:center;">
+        ⬆ Restore
+        <input type="file" id="import-json-input" accept=".json" hidden />
+      </label>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Monthly Net Income -->
+    <section class="card">
+      <h2>1. Monthly Take-Home Income</h2>
+      <div class="income-row">
+        <input type="number" id="monthly-income-input" min="0" step="50" placeholder="Net Monthly Income ($ e.g. 4200)" />
+        <button type="button" id="save-income-btn" class="btn-primary">Update</button>
+      </div>
+    </section>
+
+    <!-- 2. Disposable Income & Savings Rate Hero -->
+    <section class="card hero-card">
+      <div class="hero-grid">
+        <div class="metric-box">
+          <span class="metric-label">Monthly Disposable</span>
+          <span id="disposable-amount" class="metric-value">$0</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Income Kept (%)</span>
+          <span id="disposable-pct" class="metric-value accent-green">0%</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Total Expenses</span>
+          <span id="total-expenses" class="metric-value">$0</span>
+        </div>
+      </div>
+    </section>
+
+<!-- 3. Add Monthly Expense -->
+    <section class="card">
+      <h2>2. Monthly Expenses</h2>
+      <form id="expense-form" class="grid-form">
+        <input type="text" id="exp-name" placeholder="Expense (e.g., Rent / Mortgage, Electric, Groceries)" required />
+        <select id="exp-category">
+          <option value="Housing">🏠 Housing</option>
+          <option value="Utilities">⚡ Utilities</option>
+          <option value="Food & Groceries">🛒 Food &amp; Groceries</option>
+          <option value="Transportation">⛽ Transportation</option>
+          <option value="Debt & Loans">💳 Debt &amp; Loans</option>
+          <option value="Subscriptions & Fun">🎬 Subscriptions &amp; Fun</option>
+          <option value="Other">📦 Other</option>
+        </select>
+        <input type="number" id="exp-amount" min="0.01" step="0.01" placeholder="Monthly Amount ($)" required />
+        <button type="submit" class="btn-primary">Add Expense</button>
+      </form>
+
+      <ul id="expense-list" class="log-list"></ul>
+    </section>
+
+    <!-- 4. Where Your Paycheck Goes (% of Income) -->
+    <section class="card">
+      <h2>3. Expense Share (% of Income)</h2>
+      <div id="category-bars"></div>
+    </section>
+
+    <!-- 5. 12-Month Disposable Income Projection -->
+    <section class="card">
+      <h2>4. 12-Month Disposable Savings Projection</h2>
+      <div id="projection-grid" class="proj-grid"></div>
+      <div id="trim-callout" class="callout-box"></div>
+    </section>
+
+    <!-- 6. Smart Saving Suggestions -->
+    <section class="card">
+      <h2>5. Personalized Saving Suggestions</h2>
+      <ul id="suggestions-list" class="suggestions-list"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
+
